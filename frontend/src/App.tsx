@@ -33,7 +33,7 @@ export default function App() {
           <a href="#story">Our story</a>
         </nav>
         <Link className="wordmark" to="/" aria-label={`${storeName} home`}>
-          {storeName}
+          <img className="brand-logo" src="/assets/brand/brand.png" alt="" />
         </Link>
         <span className="header-space" />
         <nav
@@ -64,12 +64,8 @@ export default function App() {
               </p>
             )}
           </div>
-          <div className="hero-art" role="img" aria-label="Abstract earthy shapes representing the collection">
-            <div className="art-sun" />
-            <div className="art-vessel" />
-            <div className="art-stem art-stem-one" />
-            <div className="art-stem art-stem-two" />
-            <span className="art-caption">A PLACE TO BEGIN</span>
+          <div className="hero-art">
+            <img className="hero-image" src="/assets/hero/hero.gif" alt="A preview of the collection" />
           </div>
           <a className="scroll-cue" href="#collection">
             <span>Scroll to explore</span><ArrowDown size={14} />
@@ -103,7 +99,9 @@ export default function App() {
       </main>
 
       <footer className="site-footer">
-        <Link className="wordmark footer-wordmark" to="/">{storeName}</Link>
+        <Link className="wordmark footer-wordmark" to="/" aria-label={`${storeName} home`}>
+          <img className="brand-logo" src="/assets/brand/brand.png" alt="" />
+        </Link>
         <span>Thoughtful everyday living.</span>
         <span className="footer-note">© {new Date().getFullYear()} {storeName}</span>
       </footer>

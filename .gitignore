@@ -17,3 +17,5 @@ uploads/
 frontend/.vite/
 frontend/.env.local
 backend/.env
+*.md
+!README.md

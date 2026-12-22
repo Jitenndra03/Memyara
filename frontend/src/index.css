@@ -58,6 +58,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--color-brand); o
   letter-spacing: .15em;
   text-transform: uppercase;
 }
+.brand-logo { display: block; width: 148px; height: 58px; object-fit: cover; object-position: center; }
 .icon-button { position: relative; border: 0; padding: 7px; color: var(--color-text); background: transparent; cursor: pointer; }
 .mobile-menu { display: none; }
 .mobile-nav { display: none; }
@@ -96,18 +97,10 @@ h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400
   max-width: 560px;
   width: 100%;
   justify-self: end;
-  position: relative;
   overflow: hidden;
   background: #ded3c0;
-  background-image: linear-gradient(145deg, #d6c9b5 0%, #e8dfd1 54%, #c2b79f 100%);
 }
-.art-sun { position: absolute; width: 40%; aspect-ratio: 1; border-radius: 50%; top: 11%; right: 16%; background: #a3a987; opacity: .8; }
-.art-vessel { position: absolute; width: 37%; height: 52%; bottom: 8%; left: 32%; border-radius: 43% 43% 15% 15% / 24% 24% 12% 12%; background: linear-gradient(90deg, #795548, #957361 48%, #6a4d3e); box-shadow: 22px 18px 34px #30282020; }
-.art-vessel::before { content: ''; position: absolute; width: 30%; height: 18%; left: 35%; top: -12%; background: #795548; border-radius: 2px 2px 7px 7px; }
-.art-stem { position: absolute; width: 2px; height: 42%; bottom: 48%; left: 50%; background: #606b45; transform-origin: bottom; transform: rotate(-15deg); }
-.art-stem-two { left: 52%; height: 33%; transform: rotate(20deg); }
-.art-stem::after, .art-stem-two::after { content: ''; position: absolute; width: 56px; height: 24px; top: 21%; left: 0; background: #7e8964; border-radius: 100% 0 100% 0; transform: rotate(-20deg); }
-.art-caption { position: absolute; right: 16px; bottom: 14px; color: #302820b8; font-size: 8px; letter-spacing: .17em; }
+.hero-image { display: block; width: 100%; height: 100%; object-fit: cover; }
 .scroll-cue { position: absolute; left: clamp(24px, 9.5vw, 148px); bottom: 23px; display: flex; align-items: center; gap: 10px; color: var(--color-muted); font-size: 9px; letter-spacing: .04em; }
 .collection-section { padding: 91px clamp(24px, 9.5vw, 148px) 100px; background: var(--color-surface); }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; }
@@ -117,11 +110,22 @@ h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400
 .empty-mark { color: var(--color-brand); font-size: 21px; }
 .empty-collection h3 { margin: 9px 0 3px; font-size: 29px; }
 .empty-collection p { max-width: 360px; margin: 0; color: var(--color-muted); font-size: 11px; line-height: 1.8; }
+.product-card { overflow: hidden; border: 1px solid var(--color-border); background: var(--color-page); }
+.product-card-image { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--color-border); }
+.product-card-content { padding: 18px; }
+.product-card-name { margin: 0; font-size: 25px; line-height: 1.1; }
+.product-card-description { margin: 9px 0 18px; color: var(--color-muted); font-size: 11px; line-height: 1.7; }
+.product-card-purchase { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.product-card-price { font-size: 12px; font-weight: 600; }
+.product-card-add { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 8px; padding: 0 13px; border: 0; background: var(--color-brand); color: white; font-size: 10px; cursor: pointer; transition: background-color .18s ease; }
+.product-card-add:hover { background: var(--color-brand-hover); }
+.product-card-add:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
 .story-section { padding: 104px 24px 111px; text-align: center; }
 .story-section h2 { margin: 0; font-size: clamp(41px, 6vw, 66px); line-height: 1; }
 .story-section > p:last-child { max-width: 475px; margin: 20px auto 0; color: var(--color-muted); font-size: 12px; line-height: 1.9; }
 .site-footer { min-height: 110px; padding: 24px clamp(24px, 5vw, 76px); display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: 9px; }
 .footer-wordmark { color: var(--color-text); font-size: 21px; }
+.footer-wordmark .brand-logo { width: 112px; height: 44px; }
 .footer-note { text-align: right; }
 
 @media (max-width: 720px) {
@@ -131,6 +135,7 @@ h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400
   .mobile-nav:not([hidden]) { position: absolute; z-index: 2; top: 100%; left: 0; right: 0; display: flex; flex-direction: column; gap: 1px; padding: 8px 20px 14px; background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
   .mobile-nav a { padding: 13px 4px; font-size: 12px; }
   .wordmark { font-size: 22px; }
+  .brand-logo { width: 132px; height: 52px; }
   .hero { min-height: auto; padding: 53px 22px 64px; grid-template-columns: 1fr; gap: 33px; }
   .hero-copy { padding: 0; }
   .hero h1 { max-width: 400px; font-size: clamp(55px, 13vw, 74px); }

@@ -2,6 +2,8 @@
 
 All production brand and product assets must be supplied or approved by the seller. Development placeholders must be visibly identified as placeholders and must never be shown as actual inventory. Prefer original photography and avoid unlicensed brand/product imagery.
 
+Temporary, visibly watermarked stock placeholders and their source licenses are recorded in [ASSET_SOURCES.md](ASSET_SOURCES.md). Replace them with seller-approved assets before launch.
+
 | Asset | Purpose | Recommended dimensions / ratio | Format | Status |
 |---|---|---|---|---|
 | Primary brand logo | Header, footer, admin login | SVG vector; also 512×512px transparent PNG fallback | SVG + PNG | Required |
