@@ -1,6 +1,6 @@
-# Single-seller storefront
+# Memyara — Single-Seller Storefront
 
-Responsive React + FastAPI foundation for a single-seller catalogue and WhatsApp inquiry flow. The current storefront intentionally contains no sample inventory: product management, catalogue APIs, cart reconciliation, WhatsApp checkout, admin authentication, and transactional inventory are tracked for subsequent milestones.
+Responsive React + FastAPI storefront for a single-seller catalogue, cart reconciliation, WhatsApp click-to-chat inquiry handoff, and protected admin inventory management. Pre-configured with clearly marked **sample/demo data** for local development.
 
 ## Documentation
 
@@ -13,25 +13,52 @@ Responsive React + FastAPI foundation for a single-seller catalogue and WhatsApp
 - [Tasks and risks](TASK_TRACKER.md)
 - [Deployment preparation](DEPLOYMENT.md)
 
-## Local development
-
-Copy `.env.example` to `.env` and change development values as appropriate. Do not commit `.env`; production secrets must be injected by the deployment platform.
+## Quick start (Docker Compose)
 
 ```sh
 docker compose up --build
 ```
 
-The frontend is at `http://localhost:5173`, the API at `http://localhost:8000`, and the OpenAPI page at `http://localhost:8000/docs`. PostgreSQL and uploaded development files use named Docker volumes.
+On startup, the API runs Alembic migrations (`alembic upgrade head`) and seeds idempotent demo data (`SEED_DEMO_DATA=true`):
+- **Storefront:** `http://localhost:5173`
+- **Admin panel:** `http://localhost:5173/admin`
+- **API & OpenAPI docs:** `http://localhost:8000/docs`
 
-To run checks without Docker:
+### Demo admin credentials (local dev only)
+
+- **Email:** `admin@memyara.local`
+- **Password:** `Admin@12345`
+
+## Seeded sample data
+
+- **4 categories:** Ceramics, Textiles, Tableware, Home Fragrance
+- **10 active products + 1 unpublished draft product** with integer paise prices, placeholder artwork (`frontend/public/assets/`), mixed stock levels (in stock, low stock, out of stock), and initial inventory movement history.
+
+## Local checks (without Docker)
 
 ```sh
-cd frontend && npm ci && npm run build && npm run lint
-python3 -m venv backend/.venv
-backend/.venv/bin/pip install -r backend/requirements.txt
-cd backend && .venv/bin/python -m pytest tests -q
+cd backend && .venv/bin/python -m pytest tests -v && .venv/bin/ruff check app tests
+cd frontend && npm run build && npm run lint
 ```
 
-## Configuration
+To run Alembic and demo seed manually against PostgreSQL:
 
-`WHATSAPP_NUMBER` is optional during development and must be configured as international digits only (country code included) before enabling customer contact. `STORE_NAME` and `PUBLIC_BASE_URL` are public storefront configuration. The current API is an initial health/config scaffold; the full catalogue, database migrations, authentication, and business workflows remain open tracker items.
+```sh
+cd backend
+.venv/bin/alembic upgrade head
+.venv/bin/python -m app.cli seed-demo
+```
+
+To create a custom admin account:
+
+```sh
+cd backend
+.venv/bin/python -m app.cli create-admin --email you@example.com --password 'StrongPassword!'
+```
+
+## Notes before production
+
+- Replace demo credentials, sample products, placeholder imagery, and `SESSION_SECRET`.
+- Set `WHATSAPP_NUMBER` in international digits-only format (country code included, e.g., `918542950010`).
+- Set `SEED_DEMO_DATA=false` and `SESSION_COOKIE_SECURE=true` in production.
+- Move uploads from local disk to persistent S3-compatible object storage.

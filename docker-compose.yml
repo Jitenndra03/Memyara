@@ -13,7 +13,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5434}:5432"
 
   api:
     build:
@@ -26,6 +26,7 @@ services:
       WHATSAPP_NUMBER: ${WHATSAPP_NUMBER:-}
       SESSION_SECRET: ${SESSION_SECRET:-local-only-change-before-deployment}
       UPLOAD_DIRECTORY: /app/uploads
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
     depends_on:
       db:
         condition: service_healthy

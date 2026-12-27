@@ -1,110 +1,41 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { ArrowDown, ArrowRight, Menu, X } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { fetchStorefrontConfig } from './lib/api';
+import { Suspense, lazy } from 'react';
+import { Route, Routes } from 'react-router-dom';
+import Layout from './components/Layout';
+import CatalogPage from './pages/CatalogPage';
+import HomePage from './pages/HomePage';
+import ProductDetailPage from './pages/ProductDetailPage';
+
+const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage'));
+const AdminLayout = lazy(() => import('./pages/AdminLayout'));
+const AdminOverviewPage = lazy(() => import('./pages/AdminOverviewPage'));
+const AdminProductsPage = lazy(() => import('./pages/AdminProductsPage'));
+const AdminCategoriesPage = lazy(() => import('./pages/AdminCategoriesPage'));
+const AdminInventoryPage = lazy(() => import('./pages/AdminInventoryPage'));
+const AdminMovementsPage = lazy(() => import('./pages/AdminMovementsPage'));
+
+function RouteFallback() {
+  return <div className="page-container state-box">Loading…</div>;
+}
 
 export default function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const { data: store, isError } = useQuery({
-    queryKey: ['storefront-config'],
-    queryFn: fetchStorefrontConfig,
-  });
-  const storeName = store?.store_name ?? 'Your Store';
-
   return (
-    <div className="min-h-screen bg-page text-text">
-      <div className="announcement">
-        Thoughtful pieces, made for the everyday
-      </div>
-      <header className="site-header">
-        <button
-          className="icon-button mobile-menu"
-          type="button"
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}
-        </button>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          <a href="#collection">Shop</a>
-          <a href="#story">Our story</a>
-        </nav>
-        <Link className="wordmark" to="/" aria-label={`${storeName} home`}>
-          <img className="brand-logo" src="/assets/brand/brand.png" alt="" />
-        </Link>
-        <span className="header-space" />
-        <nav
-          className="mobile-nav"
-          id="mobile-navigation"
-          aria-label="Mobile navigation"
-          hidden={!menuOpen}
-        >
-          <a href="#collection" onClick={() => setMenuOpen(false)}>Shop</a>
-          <a href="#story" onClick={() => setMenuOpen(false)}>Our story</a>
-        </nav>
-      </header>
+    <Suspense fallback={<RouteFallback />}>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/catalog" element={<CatalogPage />} />
+          <Route path="/products/:slug" element={<ProductDetailPage />} />
+        </Route>
 
-      <main>
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <p className="eyebrow">A slower kind of shopping</p>
-            <h1 id="hero-title">Find a little more <em>ground</em> in every day.</h1>
-            <p className="hero-description">
-              Considered essentials for living well, chosen with care and made to be kept.
-            </p>
-            <a className="button-primary" href="#collection">
-              Explore the collection <ArrowRight size={16} />
-            </a>
-            {isError && (
-              <p className="connection-note" role="status">
-                Store details are offline right now. Please try again shortly.
-              </p>
-            )}
-          </div>
-          <div className="hero-art">
-            <img className="hero-image" src="/assets/hero/hero.gif" alt="A preview of the collection" />
-          </div>
-          <a className="scroll-cue" href="#collection">
-            <span>Scroll to explore</span><ArrowDown size={14} />
-          </a>
-        </section>
-
-        <section className="collection-section" id="collection" aria-labelledby="collection-title">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">A considered edit</p>
-              <h2 id="collection-title">The collection</h2>
-            </div>
-            <a className="text-link" href="#story">Discover our point of view <ArrowRight size={15} /></a>
-          </div>
-          <div className="empty-collection">
-            <span className="empty-mark" aria-hidden="true">✳</span>
-            <h3>Good things are taking shape.</h3>
-            <p>Our first collection is being prepared. Check back soon to discover what’s here.</p>
-          </div>
-        </section>
-
-        <section className="story-section" id="story" aria-labelledby="story-title">
-          <p className="eyebrow">Made for living</p>
-          <h2 id="story-title">Less, but with <em>meaning.</em></h2>
-          <p>
-            We believe the things around us can make the everyday feel more intentional.
-            Our edit is guided by natural materials, lasting design, and the simple pleasure
-            of choosing well.
-          </p>
-        </section>
-      </main>
-
-      <footer className="site-footer">
-        <Link className="wordmark footer-wordmark" to="/" aria-label={`${storeName} home`}>
-          <img className="brand-logo" src="/assets/brand/brand.png" alt="" />
-        </Link>
-        <span>Thoughtful everyday living.</span>
-        <span className="footer-note">© {new Date().getFullYear()} {storeName}</span>
-      </footer>
-    </div>
+        <Route path="/admin/login" element={<AdminLoginPage />} />
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<AdminOverviewPage />} />
+          <Route path="products" element={<AdminProductsPage />} />
+          <Route path="categories" element={<AdminCategoriesPage />} />
+          <Route path="inventory" element={<AdminInventoryPage />} />
+          <Route path="movements" element={<AdminMovementsPage />} />
+        </Route>
+      </Routes>
+    </Suspense>
   );
 }
