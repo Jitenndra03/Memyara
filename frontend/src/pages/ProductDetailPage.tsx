@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
   Check,
@@ -146,11 +147,18 @@ export default function ProductDetailPage() {
       <div className="pdp-grid">
         <div className="pdp-gallery">
           <div className="pdp-main-image-wrap">
-            <img
-              src={resolveMediaUrl(activeImage?.url)}
-              alt={activeImage?.alt_text ?? product.name}
-              className="pdp-main-image"
-            />
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={activeImage?.id ?? product.id}
+                src={resolveMediaUrl(activeImage?.url)}
+                alt={activeImage?.alt_text ?? product.name}
+                className="pdp-main-image"
+                initial={{ opacity: 0, scale: 1.02 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              />
+            </AnimatePresence>
           </div>
           {product.images.length > 1 && (
             <div className="pdp-thumbs">

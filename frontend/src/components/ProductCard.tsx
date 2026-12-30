@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { ShoppingBag } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { resolveMediaUrl } from '../lib/api';
@@ -17,7 +18,11 @@ export default function ProductCard({ product }: ProductCardProps) {
   const imageAlt = product.primary_image?.alt_text ?? product.name;
 
   return (
-    <article className="product-card">
+    <motion.article
+      className="product-card"
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+    >
       <div className="product-card-media">
         <Link to={`/products/${product.slug}`} className="product-card-media-link">
           <img
@@ -35,10 +40,11 @@ export default function ProductCard({ product }: ProductCardProps) {
           <span className="product-corner-tag tag-low">Only {product.stock_quantity} left</span>
         )}
 
-        <button
+        <motion.button
           className="product-quick-add"
           type="button"
           disabled={outOfStock}
+          whileTap={{ scale: 0.96 }}
           onClick={() =>
             addItem({
               productId: product.id,
@@ -53,7 +59,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         >
           <ShoppingBag size={13} strokeWidth={1.6} aria-hidden="true" />
           {outOfStock ? 'Sold out' : 'Add to bag'}
-        </button>
+        </motion.button>
       </div>
 
       <div className="product-card-content">
@@ -75,6 +81,6 @@ export default function ProductCard({ product }: ProductCardProps) {
             )}
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }

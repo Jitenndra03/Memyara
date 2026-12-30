@@ -5,13 +5,28 @@ from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
+def normalize_psycopg_url(url: str) -> str:
+    """Ensure SQLAlchemy uses the psycopg v3 dialect for standard Postgres URLs."""
+    raw = url.strip()
+    if raw.startswith("postgres://"):
+        return "postgresql+psycopg://" + raw[len("postgres://") :]
+    if raw.startswith("postgresql://"):
+        return "postgresql+psycopg://" + raw[len("postgresql://") :]
+    return raw
+
+
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+    model_config = SettingsConfigDict(
+        env_file=("../.env", ".env"),
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
 
     app_name: str = "Single Seller Store API"
     api_prefix: str = "/api/v1"
     environment: str = "development"
     database_url: str = "postgresql+psycopg://store:store@localhost:5432/store"
+    database_url_unpooled: str | None = None
     api_cors_origins: Annotated[list[str], NoDecode] = Field(
         default_factory=lambda: ["http://localhost:5173"]
     )
@@ -28,6 +43,23 @@ class Settings(BaseSettings):
     login_rate_limit_window_seconds: int = 300
     max_cart_items: int = 50
     max_cart_item_quantity: int = 99
+
+    @field_validator("database_url")
+    @classmethod
+    def validate_database_url(cls, value: str) -> str:
+        return normalize_psycopg_url(value)
+
+    @field_validator("database_url_unpooled")
+    @classmethod
+    def validate_database_url_unpooled(cls, value: str | None) -> str | None:
+        if not value or not value.strip():
+            return None
+        return normalize_psycopg_url(value)
+
+    @property
+    def migration_database_url(self) -> str:
+        """Direct (non-pooled) URL for Alembic migrations, falling back to database_url."""
+        return self.database_url_unpooled or self.database_url
 
     @field_validator("api_cors_origins", mode="before")
     @classmethod

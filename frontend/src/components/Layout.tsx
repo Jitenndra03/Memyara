@@ -1,13 +1,16 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, ShoppingBag, X } from 'lucide-react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { fetchStorefrontConfig } from '../lib/api';
 import { useCartStore } from '../store/cartStore';
 import CartDrawer from './CartDrawer';
+import { EDITORIAL_EASE } from './MotionPrimitives';
 
 export default function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
   const items = useCartStore((s) => s.items);
   const setOpen = useCartStore((s) => s.setOpen);
   const cartCount = items.reduce((sum, i) => sum + i.quantity, 0);
@@ -73,7 +76,17 @@ export default function Layout() {
       </header>
 
       <main className="flex-1">
-        <Outlet context={{ store }} />
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
+          >
+            <Outlet context={{ store }} />
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       <footer className="site-footer">

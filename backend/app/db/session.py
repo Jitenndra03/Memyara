@@ -14,6 +14,9 @@ def build_engine(database_url: str) -> Engine:
     kwargs: dict = {"pool_pre_ping": True}
     if database_url.startswith("sqlite"):
         kwargs = {"connect_args": {"check_same_thread": False}}
+    elif "-pooler." in database_url:
+        # PgBouncer transaction pooling (Neon -pooler): disable server-side prepared statements.
+        kwargs["connect_args"] = {"prepare_threshold": None}
     engine = create_engine(database_url, **kwargs)
     if database_url.startswith("sqlite"):
 

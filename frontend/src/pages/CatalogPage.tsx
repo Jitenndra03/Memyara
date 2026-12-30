@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
+import { StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
 import ProductCard from '../components/ProductCard';
 import { fetchPublicCategories, fetchPublicProducts } from '../lib/api';
 import { parseRupeesToPaise } from '../lib/money';
@@ -192,11 +193,13 @@ export default function CatalogPage() {
       )}
       {!isLoading && (data?.items.length ?? 0) > 0 && (
         <>
-          <div className="products-grid">
+          <StaggerGrid className="products-grid" stagger={0.055}>
             {data!.items.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <StaggerItem key={product.id}>
+                <ProductCard product={product} />
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
           {totalPages > 1 && (
             <nav className="pagination" aria-label="Pagination">
               <button
